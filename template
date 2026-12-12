@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} — {{role}} | {{location}}</title><meta name="description" content="{{bio}} Explore my projects, experience and résumé."><meta property="og:title" content="{{name}} — {{role}}"><meta property="og:description" content="{{bio}}"><meta property="og:type" content="website"><meta property="og:image" content="./{{photo}}">
+<link rel="icon" href="mark.svg">
+<style>:root{--red:{{accent}};--bg:{{bg}};--ink:{{ink}}}</style><link rel="stylesheet" href="style.css"></head>
+<body id="top" data-colors="{{colors|join(',')}}" data-labels="{{labels|join(',')}}" data-intro="{{intro}}" data-replay="{{replay}}">
+<a class="jump" href="#work">Skip to projects</a>
+<header><a class="brand" href="#top" aria-label="{{name}}, home"><img src="mark.svg" alt="" width="31" height="31">RS</a>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a></nav><a class="contact" href="#contact">Contact <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a></header>
+<main>
+<section class="hero" aria-label="Introduction">
+<div class="photo" data-build="2"><img src="{{photo}}" alt="Portrait of {{name}}" width="1536" height="2048" fetchpriority="high"></div>
+<div class="frame" data-build="1" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="copy">
+<div class="mono status" data-build="1">Open to work</div>
+<h1><span data-build="0">{{name.split()[0]}}</span> <span data-build="0">{{name.split()[1]}}<b></b></span></h1>
+<p data-build="1">{{role}}</p>
+<div class="actions" data-build="0"><a class="cta" href="mailto:{{email}}">Get in touch <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a><a class="cv" href="{{resume}}" download>Résumé <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v12m-5-5 5 5 5-5M2 14v4h14v-4"/></svg></a></div></div>
+<div class="location mono" data-build="2"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg>{{location}}</div>
+</section>
+<div class="rail mono"><a href="#work"><span>↓</span> Scroll to explore</a><div id="controls" hidden><button id="replay" aria-label="Replay build simulation"><span>↻</span> Replay build</button><div id="running" hidden><small>Build simulation</small><button id="pause">Pause</button><button id="skip">Skip</button></div></div></div>
+<section class="block" id="work"><div class="eyebrow mono">01 / Projects</div><h2>Selected work</h2><a class="directory-link mono" href="#directory">More projects ({{directory|length}}) ↓</a>
+{% for title,role_,tech,intro_,method,result,art in projects %}<article>
+<div class="art {{art}}" aria-hidden="true"><img loading="lazy" src="{{art}}.svg" alt=""><span class="mono">FIG. 0{{loop.index}}</span></div>
+<div><div class="mono">{{role_}}</div><h3>{{title}}</h3><p>{{intro_}}</p><div class="stack">{{tech}}</div><details><summary>Project details</summary><p>{{method}}</p><p>{{result}}</p></details></div></article>{% endfor %}
+<div id="directory">
+<h3>More projects</h3>
+{% for item in directory %}<details class="entry">
+<summary><span class="mono">0{{loop.index+projects|length}}</span><span class="entryname">{{item.title}}<span>{{item.fields[0]}}</span></span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="casenotes">
+<div><strong>{{item.role}}</strong><p>{{item.status}}{% if item.date %} · {{item.date}}{% endif %}</p><p class="stack">{{item.stack}}</p></div>
+<div>{% for label in ['How it works','Engineering challenge','Outcome'] %}<h4 class="mono">{{label}}</h4><p>{{item.fields[loop.index]}}</p>{% endfor %}</div>
+</div></details>{% endfor %}</div></section>
+<section class="block" id="about"><div class="eyebrow mono">02 / About</div><h2>Background</h2><p class="lead">{{bio}}</p>
+{% for type,title,org,date,desc in background %}<div class="line"><div class="mono">{{type}}</div><div><h3>{{title}}</h3>{{org}}<p>{{desc}}</p></div><div>{{date}}</div></div>{% endfor %}</section>
+<section class="block" id="process"><div class="eyebrow mono">03 / Process</div><h2>How I work</h2><div class="steps">{% for head,desc in process %}<div><div class="mono">0{{loop.index}} /</div><h3>{{head}}</h3><p>{{desc}}</p></div>{% endfor %}</div></section>
+<footer class="block" id="contact"><div class="eyebrow mono">04 / Contact</div><h2>Let’s talk<span>.</span></h2><a class="mail" href="mailto:{{email}}">{{email}} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><div class="links"><a href="{{github}}">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="{{linkedin}}">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="#top">Back to top ↑</a></div></footer>
+</main><script src="build.js"></script></body></html>
