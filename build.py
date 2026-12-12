@@ -72,7 +72,10 @@ directory=[{'date': '',
            'API) · Matplotlib · Seaborn · GitHub',
   'status': 'Completed',
   'title': 'Twitter Sentiment Analysis'}],
-background=[("Leadership","HR and Administration Lead","AWS Student Builder Group, SRMIST","Aug 2025 – Jan 2026","I coordinated the Kickstart series and peer training, and helped run the group’s launch and virtual cloud workshops."),("Education","B.Tech in Artificial Intelligence","SRM Institute of Science and Technology","2023 – May 2027 (expected)","Final-year student · CGPA 9.01 / 10"),("Certifications","Cloud & AI","AWS · Oracle · IBM","","AWS Certified Cloud Practitioner · Oracle Cloud Infrastructure Agentic AI Foundations Associate · IBM RAG and Agentic AI")],
+leadership=[
+    ("Community Head of Team Operations","Aaruush","","I co-organised A’26, Aaruush’s flagship techno-cultural festival, with my fellow Community Heads. We secured campus permissions, coordinated resources across teams and planned transport and event routes. We set up help desks and stations for summits, expos and runs, and managed crowd flow and crisis response."),
+    ("HR and Administration Lead","AWS Student Builder Group, SRMIST","Aug 2025 – Jan 2026","I coordinated the Kickstart series and peer training, and helped run the group’s launch and virtual cloud workshops.")],
+background=[("Education","B.Tech in Artificial Intelligence","SRM Institute of Science and Technology","2023 – May 2027 (expected)","Final-year student · CGPA 9.01 / 10"),("Certifications","Cloud & AI","AWS · Oracle · IBM","","AWS Certified Cloud Practitioner · Oracle Cloud Infrastructure Agentic AI Foundations Associate · IBM RAG and Agentic AI")],
 process=[("Define the decision","For the fleet project, I started with a concrete choice. Should a vehicle charge now or wait for cheaper electricity?"),("Build the pipeline","I bring different data formats into one schema, filter duplicates and set aside invalid events for inspection."),("Test against a baseline","I compare the new approach with a simple alternative, like charging on arrival, so the improvement is measurable.")])
 config.update(
     base='https://about-rohit.vercel.app',
