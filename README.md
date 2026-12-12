@@ -1,10 +1,12 @@
 # Rohit Sunkari
 
+[Live portfolio](https://about-rohit.vercel.app)
+
 Static portfolio featuring eight AI, backend and full-stack projects. The opening animation is a scripted simulation. All project descriptions and contact links work without JavaScript.
 
 ## Deploy
 
-Import the repository root into Vercel, using the Other preset and main branch. The prebuilt website is committed in site/ and selected by vercel.json. Leave the build command empty. No environment variables are needed.
+Vercel automatically deploys pushes to `main` to [about-rohit.vercel.app](https://about-rohit.vercel.app). The repository includes the prebuilt site in `site/`. The output directory is set in `vercel.json`. No environment variables are needed.
 
 ## Preview
 
