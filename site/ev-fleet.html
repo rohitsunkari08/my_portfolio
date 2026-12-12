@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark" data-wipe="600"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Fleet Copilot — Rohit Sunkari</title>
+<meta name="description" content="When should a fleet charge, and which batteries need attention? I built a copilot to answer both questions for a simulated fleet of 100,000 EVs."><link rel="canonical" href="https://about-rohit.vercel.app/ev-fleet.html">
+<meta property="og:title" content="EV Fleet Copilot — Rohit Sunkari"><meta property="og:description" content="When should a fleet charge, and which batteries need attention? I built a copilot to answer both questions for a simulated fleet of 100,000 EVs."><meta property="og:type" content="website"><meta property="og:url" content="https://about-rohit.vercel.app/ev-fleet.html">
+<meta property="og:image" content="https://about-rohit.vercel.app/social.jpg"><meta property="og:image:alt" content="Rohit Sunkari — AI & Backend Engineer"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://about-rohit.vercel.app/rohit.webp", "jobTitle": "AI \u0026 Backend Engineer", "name": "Rohit Sunkari", "sameAs": ["https://github.com/rohitsunkari08", "https://linkedin.com/in/rohit-sunkari"], "url": "https://about-rohit.vercel.app"}</script>
+<link rel="icon" href="rs.svg">
+<script>
+try {
+  document.documentElement.classList.toggle('dark',localStorage.getItem('rohit-theme') !== 'light')
+} catch {}
+</script>
+<style>:root{--red:#bb3026;--bg:#F8FAFC;--ink:#121827}:root.dark{--red:#ff4939;--bg:#0B0F19;--ink:#f5f2eb}</style><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><script>
+let seenBuild = false
+try { seenBuild = sessionStorage.getItem('rohit-built') === 'yes' } catch {}
+if (false && !seenBuild && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+  document.documentElement.classList.add('prebuild')
+  window.buildFallback = setTimeout(() => document.documentElement.classList.remove('prebuild'), 1800)
+}
+</script></head>
+<body id="top" data-colors="#ff5849,#a48aff,#52d7be" data-labels="Type agent,UI agent,Visual agent" data-intro="4400" data-replay="9000">
+<a class="jump" href="#work">Skip to projects</a>
+<button id="light-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode" hidden>
+  <span class="plate" aria-hidden="true"><span class="socket"><span class="rocker"></span></span></span>
+</button>
+<script src="theme.js"></script>
+<div id="progress" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+<header><a class="brand" href="./" aria-label="Home"><img width="31" height="31" alt="" src="mark.svg">RS</a>
+<a class="recruit" href="./">← Portfolio</a><a class="contact" href="mailto:rohitsunkari08@gmail.com">Contact <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></header>
+<main class="subpage" id="work">
+
+<section class="casehead">
+<div><div class="eyebrow mono">Case 01 / Data engineering & applied AI</div><h1>EV Fleet Copilot</h1><p>When should a fleet charge, and which batteries need attention? I built a copilot to answer both questions for a simulated fleet of 100,000 EVs.</p>
+<div class="stack">Go · LangGraph · XGBoost</div>
+<a class="read" href="https://github.com/rohitsunkari08/Motorq_Hackathon">View source <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+<div class="art fleet"><img src="fleet.svg" alt=""></div></section>
+<section class="results"><div class="mono">Simulated fleet · 100,000 vehicles</div><div class="figures"><div><strong>114,249</strong>peak events / second</div><div><strong>43.5%</strong>lower battery-health MAE</div><div><strong>31.58%</strong>net charging cost savings</div></div></section>
+<section class="deep"><div class="pin"><div class="eyebrow mono">Architecture</div><h2>Can a fleet spend less on charging and still be ready for departure?</h2><p>A cheap charging window is useless if the vehicle misses its route. I treated the departure time and required charge as constraints, then optimised electricity cost within them.</p>
+<nav aria-label="Jump to architecture stage" class="map"><a href="#stage-01"><span>01</span>Vehicle events</a><a href="#stage-02"><span>02</span>Stream processing</a><a href="#stage-03"><span>03</span>Storage & models</a><a href="#stage-04"><span>04</span>Fleet copilot</a></nav></div>
+<ol class="pipeline"><li id="stage-01"><span class="mono">01</span><h3>Vehicle events</h3><p>Five manufacturers send telemetry in different formats. A Go service translates each payload into the same schema before it enters the pipeline.</p></li><li id="stage-02"><span class="mono">02</span><h3>Stream processing</h3><p>Redpanda partitions events by vehicle ID to preserve order. The ingestion service validates readings, filters duplicates and separates invalid messages for inspection.</p></li><li id="stage-03"><span class="mono">03</span><h3>Storage & models</h3><p>ClickHouse stores telemetry history. XGBoost estimates battery health, while a dynamic programming scheduler weighs the tariff against the required charge at departure.</p></li><li id="stage-04"><span class="mono">04</span><h3>Fleet copilot</h3><p>LangGraph coordinates queries through FastAPI. Retrieval with pgvector brings the relevant context into questions about charging and battery health.</p></li></ol></section>
+<section class="finding"><h2>What I learned</h2><p>In simulation, the scheduler cut energy costs by 31.58% compared with charging on arrival. The battery model reduced mean absolute error by 43.5% against an age-and-odometer baseline.</p><p>The throughput figure is a peak. Average ingestion was 83,361 events per second. These measurements describe the simulation, so real charging tariffs and driving patterns could change the savings.</p></section>
+<div class="links"><a href="./#ev-fleet">← All projects</a><a href="content-detection.html">Next case <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+
+</main><script src="portfolio.js"></script></body></html>

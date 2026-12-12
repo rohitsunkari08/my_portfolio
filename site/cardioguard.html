@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark" data-wipe="600"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardioGuard — Rohit Sunkari</title>
+<meta name="description" content="I built a cardiovascular risk model and a web interface that shows which factors shaped each prediction."><link rel="canonical" href="https://about-rohit.vercel.app/cardioguard.html">
+<meta property="og:title" content="CardioGuard — Rohit Sunkari"><meta property="og:description" content="I built a cardiovascular risk model and a web interface that shows which factors shaped each prediction."><meta property="og:type" content="website"><meta property="og:url" content="https://about-rohit.vercel.app/cardioguard.html">
+<meta property="og:image" content="https://about-rohit.vercel.app/social.jpg"><meta property="og:image:alt" content="Rohit Sunkari — AI & Backend Engineer"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://about-rohit.vercel.app/rohit.webp", "jobTitle": "AI \u0026 Backend Engineer", "name": "Rohit Sunkari", "sameAs": ["https://github.com/rohitsunkari08", "https://linkedin.com/in/rohit-sunkari"], "url": "https://about-rohit.vercel.app"}</script>
+<link rel="icon" href="rs.svg">
+<script>
+try {
+  document.documentElement.classList.toggle('dark',localStorage.getItem('rohit-theme') !== 'light')
+} catch {}
+</script>
+<style>:root{--red:#bb3026;--bg:#F8FAFC;--ink:#121827}:root.dark{--red:#ff4939;--bg:#0B0F19;--ink:#f5f2eb}</style><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><script>
+let seenBuild = false
+try { seenBuild = sessionStorage.getItem('rohit-built') === 'yes' } catch {}
+if (false && !seenBuild && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+  document.documentElement.classList.add('prebuild')
+  window.buildFallback = setTimeout(() => document.documentElement.classList.remove('prebuild'), 1800)
+}
+</script></head>
+<body id="top" data-colors="#ff5849,#a48aff,#52d7be" data-labels="Type agent,UI agent,Visual agent" data-intro="4400" data-replay="9000">
+<a class="jump" href="#work">Skip to projects</a>
+<button id="light-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode" hidden>
+  <span class="plate" aria-hidden="true"><span class="socket"><span class="rocker"></span></span></span>
+</button>
+<script src="theme.js"></script>
+<div id="progress" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+<header><a class="brand" href="./" aria-label="Home"><img width="31" height="31" alt="" src="mark.svg">RS</a>
+<a class="recruit" href="./">← Portfolio</a><a class="contact" href="mailto:rohitsunkari08@gmail.com">Contact <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></header>
+<main class="subpage" id="work">
+
+<section class="casehead">
+<div><div class="eyebrow mono">Case 03 / Machine learning & full stack</div><h1>CardioGuard</h1><p>I built a cardiovascular risk model and a web interface that shows which factors shaped each prediction.</p>
+<div class="stack">XGBoost · FastAPI · React</div>
+</div>
+<div class="art pulse"><img src="pulse.svg" alt=""></div></section>
+<section class="results"><div class="mono">Research prototype · Clinical decision support</div><div class="figures"><div><strong>0.85+</strong>ROC AUC on project data</div><div><strong>3</strong>data sources</div><div><strong>2</strong>explanation methods</div></div></section>
+<section class="deep"><div class="pin"><div class="eyebrow mono">Architecture</div><h2>Can someone inspect what drove a cardiovascular risk prediction?</h2><p>A risk score alone gives a reviewer little to inspect. I paired predictions with local explanations so individual inputs can be examined alongside the model output.</p>
+<nav aria-label="Jump to architecture stage" class="map"><a href="#stage-01"><span>01</span>Clinical data</a><a href="#stage-02"><span>02</span>Model training</a><a href="#stage-03"><span>03</span>Local explanations</a><a href="#stage-04"><span>04</span>Application</a></nav></div>
+<ol class="pipeline"><li id="stage-01"><span class="mono">01</span><h3>Clinical data</h3><p>The project uses UCI Heart Disease, Framingham and Kaggle data to study how patient characteristics relate to cardiovascular risk.</p></li><li id="stage-02"><span class="mono">02</span><h3>Model training</h3><p>I trained an XGBoost model with cross-validation, early stopping and regularisation to reduce overfitting. ROC AUC measures how well the model ranks cases across thresholds.</p></li><li id="stage-03"><span class="mono">03</span><h3>Local explanations</h3><p>SHAP shows feature contributions to a prediction. LIME approximates how the model behaves near that particular case. These explanations describe model behaviour. They cannot establish causation.</p></li><li id="stage-04"><span class="mono">04</span><h3>Application</h3><p>A Dockerised FastAPI service returns results to a React interface. PostgreSQL handles persistence, with JWT authentication and role-based access controls.</p></li></ol></section>
+<section class="finding"><h2>What I learned</h2><p>The model reached a ROC AUC of 0.85+ on project data. SHAP and LIME explain individual predictions.</p><p>The reported ROC AUC describes discrimination on project data. Clinical use would require external validation, calibration checks and review of errors across patient groups.</p></section>
+<div class="links"><a href="./#cardioguard">← All projects</a><a href="ev-fleet.html">Next case <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+
+</main><script src="portfolio.js"></script></body></html>

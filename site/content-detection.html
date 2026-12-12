@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark" data-wipe="600"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimodal Fake Content Detection — Rohit Sunkari</title>
+<meta name="description" content="I combined text, audio and video analysis in one framework for detecting misleading news and deepfakes."><link rel="canonical" href="https://about-rohit.vercel.app/content-detection.html">
+<meta property="og:title" content="Multimodal Fake Content Detection — Rohit Sunkari"><meta property="og:description" content="I combined text, audio and video analysis in one framework for detecting misleading news and deepfakes."><meta property="og:type" content="website"><meta property="og:url" content="https://about-rohit.vercel.app/content-detection.html">
+<meta property="og:image" content="https://about-rohit.vercel.app/social.jpg"><meta property="og:image:alt" content="Rohit Sunkari — AI & Backend Engineer"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "image": "https://about-rohit.vercel.app/rohit.webp", "jobTitle": "AI \u0026 Backend Engineer", "name": "Rohit Sunkari", "sameAs": ["https://github.com/rohitsunkari08", "https://linkedin.com/in/rohit-sunkari"], "url": "https://about-rohit.vercel.app"}</script>
+<link rel="icon" href="rs.svg">
+<script>
+try {
+  document.documentElement.classList.toggle('dark',localStorage.getItem('rohit-theme') !== 'light')
+} catch {}
+</script>
+<style>:root{--red:#bb3026;--bg:#F8FAFC;--ink:#121827}:root.dark{--red:#ff4939;--bg:#0B0F19;--ink:#f5f2eb}</style><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><script>
+let seenBuild = false
+try { seenBuild = sessionStorage.getItem('rohit-built') === 'yes' } catch {}
+if (false && !seenBuild && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+  document.documentElement.classList.add('prebuild')
+  window.buildFallback = setTimeout(() => document.documentElement.classList.remove('prebuild'), 1800)
+}
+</script></head>
+<body id="top" data-colors="#ff5849,#a48aff,#52d7be" data-labels="Type agent,UI agent,Visual agent" data-intro="4400" data-replay="9000">
+<a class="jump" href="#work">Skip to projects</a>
+<button id="light-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode" hidden>
+  <span class="plate" aria-hidden="true"><span class="socket"><span class="rocker"></span></span></span>
+</button>
+<script src="theme.js"></script>
+<div id="progress" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+<header><a class="brand" href="./" aria-label="Home"><img width="31" height="31" alt="" src="mark.svg">RS</a>
+<a class="recruit" href="./">← Portfolio</a><a class="contact" href="mailto:rohitsunkari08@gmail.com">Contact <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></header>
+<main class="subpage" id="work">
+
+<section class="casehead">
+<div><div class="eyebrow mono">Case 02 / AI research</div><h1>Multimodal Fake Content Detection</h1><p>I combined text, audio and video analysis in one framework for detecting misleading news and deepfakes.</p>
+<div class="stack">Python · ViViT · Bi-LSTM</div>
+<a class="read" href="https://github.com/rohitsunkari08/Fake_Content_Detection_System_Master">View source <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+<div class="art signal"><img src="signal.svg" alt=""></div></section>
+<section class="results"><div class="mono">Research · Feb – Jul 2026</div><div class="figures"><div><strong>4</strong>processing layers</div><div><strong>3</strong>media types</div><div><strong>5</strong>research data sources</div></div></section>
+<section class="deep"><div class="pin"><div class="eyebrow mono">Architecture</div><h2>Which posts need a closer look at their audio and video?</h2><p>Analysing every frame of every post is expensive. I separated fast screening from deeper media analysis. A trade-off is that missed cases at the first stage may never reach the more expensive models.</p>
+<nav aria-label="Jump to architecture stage" class="map"><a href="#stage-01"><span>01</span>Content hub</a><a href="#stage-02"><span>02</span>Edge screening</a><a href="#stage-03"><span>03</span>Cloud analysis</a><a href="#stage-04"><span>04</span>Evidence review</a></nav></div>
+<ol class="pipeline"><li id="stage-01"><span class="mono">01</span><h3>Content hub</h3><p>The ingestion layer wraps text, social context and media references in a common event format. This gives each subsequent layer the same starting point.</p></li><li id="stage-02"><span class="mono">02</span><h3>Edge screening</h3><p>A lightweight first pass uses text and social signals to prioritise posts. The text branch uses a bidirectional LSTM to read context in both directions.</p></li><li id="stage-03"><span class="mono">03</span><h3>Cloud analysis</h3><p>AVTENet combines video and audio features. ViViT processes frame sequences and the Audio Spectrogram Transformer examines sound. The framework also compares lip movement with speech.</p></li><li id="stage-04"><span class="mono">04</span><h3>Evidence review</h3><p>A knowledge graph helps check claims. The explanation layer exposes which signals contributed to the model’s verdict so a reviewer can investigate.</p></li></ol></section>
+<section class="finding"><h2>What I learned</h2><p>The framework pairs each verdict with an explanation. Research datasets included FakeAVCeleb, FakeNewsNet and LIAR.</p><p>The five sources were BuzzFace, FakeAVCeleb, FakeNewsNet, LIAR and Twitter event data. The counts describe project scope. A model verdict still needs a human review of the evidence.</p></section>
+<div class="links"><a href="./#content-detection">← All projects</a><a href="cardioguard.html">Next case <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+
+</main><script src="portfolio.js"></script></body></html>
