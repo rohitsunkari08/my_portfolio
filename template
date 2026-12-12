@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="dark" data-wipe="{{wipe_ms}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{name}} — {{role}} | {{location}}</title><meta name="description" content="{{bio}} Explore my projects, experience and résumé."><meta property="og:title" content="{{name}} — {{role}}"><meta property="og:description" content="{{bio}}"><meta property="og:type" content="website"><meta property="og:image" content="./{{photo}}">
 <link rel="icon" href="mark.svg">
-<style>:root{--red:{{accent}};--bg:{{bg}};--ink:{{ink}}}</style><link rel="stylesheet" href="style.css"><script>
+<script>
+try {
+  document.documentElement.classList.toggle('dark',localStorage.getItem('rohit-theme') !== 'light')
+} catch {}
+</script>
+<style>:root{--red:#bb3026;--bg:{{light_bg}};--ink:{{light_ink}}}:root.dark{--red:{{accent}};--bg:{{bg}};--ink:{{ink}}}</style><link rel="stylesheet" href="style.css"><script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
   document.documentElement.classList.add('prebuild')
   window.buildFallback = setTimeout(() => document.documentElement.classList.remove('prebuild'), 1800)
@@ -10,10 +15,33 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
 </script></head>
 <body id="top" data-colors="{{colors|join(',')}}" data-labels="{{labels|join(',')}}" data-intro="{{intro}}" data-replay="{{replay}}">
 <a class="jump" href="#work">Skip to projects</a>
+<button id="light-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode" hidden>
+  <span class="plate" aria-hidden="true"><span class="socket"><span class="rocker"></span></span></span>
+</button>
+<script src="theme.js"></script>
 <header><a class="brand" href="#top" aria-label="{{name}}, home"><img src="mark.svg" alt="" width="31" height="31">RS</a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a></nav><a class="contact" href="#contact">Contact <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a></header>
 <main>
 <section class="hero" aria-label="Introduction">
+<svg class="orb" viewBox="-260 -260 520 520" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="well" cx="55%" cy="43%" r="57%">
+      <stop stop-color="var(--core)"/><stop offset=".28" stop-color="var(--core)"/>
+      <stop offset=".69" stop-color="var(--well)"/><stop offset="1" stop-color="var(--well)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="var(--cyan)"/><stop offset=".55" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--cyan)"/>
+    </linearGradient>
+    <path id="spoke" d="M 26 0 C 54 0 98 110 238 0"/>
+  </defs>
+  <circle r="239" fill="url(#well)" stroke="url(#rim)" stroke-width="1.5"/>
+  <g stroke="url(#rim)" stroke-width=".8">
+    {% for i in range(1,25) %}{% set t=i/25 %}<circle r="{{(26+212*t*t)|round(2)}}" opacity="{{(0.2+0.6*t)|round(2)}}"/>{% endfor %}
+  </g>
+  <g stroke="var(--cyan)" opacity=".47" stroke-width=".75">
+    {% for i in range(60) %}<use href="#spoke" transform="rotate({{6*i}})"/>{% endfor %}
+  </g>
+</svg>
 <div class="photo" data-build="2"><img src="{{photo}}" alt="Portrait of {{name}}" width="1536" height="2048" fetchpriority="high"></div>
 <div class="frame" data-build="2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="copy">

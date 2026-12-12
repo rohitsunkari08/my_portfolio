@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="dark" data-wipe="600"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rohit Sunkari — Developer & AI Builder | Chennai, India</title><meta name="description" content="I build AI applications and the backend systems that power them. Explore my projects, experience and résumé."><meta property="og:title" content="Rohit Sunkari — Developer & AI Builder"><meta property="og:description" content="I build AI applications and the backend systems that power them."><meta property="og:type" content="website"><meta property="og:image" content="./rohit.webp">
 <link rel="icon" href="mark.svg">
-<style>:root{--red:#ff4939;--bg:#0a0a0a;--ink:#f5f2eb}</style><link rel="stylesheet" href="style.css"><script>
+<script>
+try {
+  document.documentElement.classList.toggle('dark',localStorage.getItem('rohit-theme') !== 'light')
+} catch {}
+</script>
+<style>:root{--red:#bb3026;--bg:#F8FAFC;--ink:#121827}:root.dark{--red:#ff4939;--bg:#0B0F19;--ink:#f5f2eb}</style><link rel="stylesheet" href="style.css"><script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
   document.documentElement.classList.add('prebuild')
   window.buildFallback = setTimeout(() => document.documentElement.classList.remove('prebuild'), 1800)
@@ -10,10 +15,33 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
 </script></head>
 <body id="top" data-colors="#ff5849,#a48aff,#52d7be" data-labels="Type agent,UI agent,Visual agent" data-intro="4400" data-replay="9000">
 <a class="jump" href="#work">Skip to projects</a>
+<button id="light-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode" hidden>
+  <span class="plate" aria-hidden="true"><span class="socket"><span class="rocker"></span></span></span>
+</button>
+<script src="theme.js"></script>
 <header><a class="brand" href="#top" aria-label="Rohit Sunkari, home"><img src="mark.svg" alt="" width="31" height="31">RS</a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a></nav><a class="contact" href="#contact">Contact <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a></header>
 <main>
 <section class="hero" aria-label="Introduction">
+<svg class="orb" viewBox="-260 -260 520 520" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="well" cx="55%" cy="43%" r="57%">
+      <stop stop-color="var(--core)"/><stop offset=".28" stop-color="var(--core)"/>
+      <stop offset=".69" stop-color="var(--well)"/><stop offset="1" stop-color="var(--well)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="var(--cyan)"/><stop offset=".55" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--cyan)"/>
+    </linearGradient>
+    <path id="spoke" d="M 26 0 C 54 0 98 110 238 0"/>
+  </defs>
+  <circle r="239" fill="url(#well)" stroke="url(#rim)" stroke-width="1.5"/>
+  <g stroke="url(#rim)" stroke-width=".8">
+    <circle r="26.34" opacity="0.22"/><circle r="27.36" opacity="0.25"/><circle r="29.05" opacity="0.27"/><circle r="31.43" opacity="0.3"/><circle r="34.48" opacity="0.32"/><circle r="38.21" opacity="0.34"/><circle r="42.62" opacity="0.37"/><circle r="47.71" opacity="0.39"/><circle r="53.48" opacity="0.42"/><circle r="59.92" opacity="0.44"/><circle r="67.04" opacity="0.46"/><circle r="74.84" opacity="0.49"/><circle r="83.32" opacity="0.51"/><circle r="92.48" opacity="0.54"/><circle r="102.32" opacity="0.56"/><circle r="112.84" opacity="0.58"/><circle r="124.03" opacity="0.61"/><circle r="135.9" opacity="0.63"/><circle r="148.45" opacity="0.66"/><circle r="161.68" opacity="0.68"/><circle r="175.59" opacity="0.7"/><circle r="190.17" opacity="0.73"/><circle r="205.44" opacity="0.75"/><circle r="221.38" opacity="0.78"/>
+  </g>
+  <g stroke="var(--cyan)" opacity=".47" stroke-width=".75">
+    <use href="#spoke" transform="rotate(0)"/><use href="#spoke" transform="rotate(6)"/><use href="#spoke" transform="rotate(12)"/><use href="#spoke" transform="rotate(18)"/><use href="#spoke" transform="rotate(24)"/><use href="#spoke" transform="rotate(30)"/><use href="#spoke" transform="rotate(36)"/><use href="#spoke" transform="rotate(42)"/><use href="#spoke" transform="rotate(48)"/><use href="#spoke" transform="rotate(54)"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(66)"/><use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(78)"/><use href="#spoke" transform="rotate(84)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(96)"/><use href="#spoke" transform="rotate(102)"/><use href="#spoke" transform="rotate(108)"/><use href="#spoke" transform="rotate(114)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(126)"/><use href="#spoke" transform="rotate(132)"/><use href="#spoke" transform="rotate(138)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(150)"/><use href="#spoke" transform="rotate(156)"/><use href="#spoke" transform="rotate(162)"/><use href="#spoke" transform="rotate(168)"/><use href="#spoke" transform="rotate(174)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(186)"/><use href="#spoke" transform="rotate(192)"/><use href="#spoke" transform="rotate(198)"/><use href="#spoke" transform="rotate(204)"/><use href="#spoke" transform="rotate(210)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(222)"/><use href="#spoke" transform="rotate(228)"/><use href="#spoke" transform="rotate(234)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(246)"/><use href="#spoke" transform="rotate(252)"/><use href="#spoke" transform="rotate(258)"/><use href="#spoke" transform="rotate(264)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(276)"/><use href="#spoke" transform="rotate(282)"/><use href="#spoke" transform="rotate(288)"/><use href="#spoke" transform="rotate(294)"/><use href="#spoke" transform="rotate(300)"/><use href="#spoke" transform="rotate(306)"/><use href="#spoke" transform="rotate(312)"/><use href="#spoke" transform="rotate(318)"/><use href="#spoke" transform="rotate(324)"/><use href="#spoke" transform="rotate(330)"/><use href="#spoke" transform="rotate(336)"/><use href="#spoke" transform="rotate(342)"/><use href="#spoke" transform="rotate(348)"/><use href="#spoke" transform="rotate(354)"/>
+  </g>
+</svg>
 <div class="photo" data-build="2"><img src="rohit.webp" alt="Portrait of Rohit Sunkari" width="1536" height="2048" fetchpriority="high"></div>
 <div class="frame" data-build="2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="copy">
