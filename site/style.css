@@ -140,3 +140,20 @@ body:has(#light-switch:not([hidden])) header{padding-right:max(86px,var(--pad))}
   :root:not(.dark) .status{background:#f8fafce8;width:max-content;padding:6px 12px;border-radius:20px}
 }
 @media(max-width:365px){nav{gap:9px}.contact{padding:7px 8px}.brand{font-size:18px}}
+
+/* Keep the ambient layer below the content and behind an opaque hero. */
+.hero{background:var(--bg)}
+.block{position:relative;z-index:1}
+#ambient{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  opacity:0;transition:opacity 400ms ease
+}
+#ambient.visible{opacity:1}
+#ambient canvas{
+  display:block;width:var(--diameter);height:var(--diameter);
+  opacity:var(--strength);border-radius:50%
+}
+.dark #ambient{display:none}
+@media (pointer:coarse),(hover:none),(max-width:680px),(prefers-reduced-motion:reduce){
+  #ambient{display:none;transition:none}
+}

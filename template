@@ -22,6 +22,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
 <header><a class="brand" href="#top" aria-label="{{name}}, home"><img src="mark.svg" alt="" width="31" height="31">RS</a>
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a></nav><a class="contact" href="#contact">Contact <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a></header>
 <main>
+<div id="ambient" aria-hidden="true" data-lag="{{orb_lag}}" style="--diameter:{{orb_size}}px;--strength:{{orb_opacity}}"><canvas width="800" height="800"></canvas></div>
 <section class="hero" aria-label="Introduction">
 <svg class="orb" viewBox="-260 -260 520 520" fill="none" aria-hidden="true">
   <defs>
@@ -68,4 +69,4 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
 {% for type,title,org,date,desc in background %}<div class="line"><div class="mono">{{type}}</div><div><h3>{{title}}</h3>{{org}}<p>{{desc}}</p></div><div>{{date}}</div></div>{% endfor %}</section>
 <section class="block" id="process"><div class="eyebrow mono">03 / Process</div><h2>How I work</h2><div class="steps">{% for head,desc in process %}<div><div class="mono">0{{loop.index}} /</div><h3>{{head}}</h3><p>{{desc}}</p></div>{% endfor %}</div></section>
 <footer class="block" id="contact"><div class="eyebrow mono">04 / Contact</div><h2>Let’s talk<span>.</span></h2><a class="mail" href="mailto:{{email}}">{{email}} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><div class="links"><a href="{{github}}">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="{{linkedin}}">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="#top">Back to top ↑</a></div></footer>
-</main><script src="build.js"></script></body></html>
+</main><script src="build.js"></script><script src="ambient.js"></script></body></html>
