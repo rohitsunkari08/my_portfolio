@@ -156,12 +156,10 @@
     }
   }
   const cancel=()=>{ if (pending || show) finish() }
-  for (const event of ['scroll','pagehide','hashchange']) addEventListener(event,cancel,{passive:true})
+  // Pointer, focus and in-page navigation never own the animation clock.
+  addEventListener('pagehide',cancel)
   addEventListener('resize',()=>{if (show && Math.abs(hero.clientWidth-show.w)>1) finish()})
-  document.addEventListener('visibilitychange',()=>{if (document.hidden) cancel()})
   document.addEventListener('keydown',e=>{if (e.key==='Escape') cancel()})
-  hero.addEventListener('focusin',cancel)
-  hero.addEventListener('pointerdown',cancel)
   reduced.onchange=()=>{controls.hidden=reduced.matches;cancel()}
   const noPhoto=()=>{pic.hidden=true;cancel()}
   pic.addEventListener('error',noPhoto)
@@ -176,7 +174,7 @@
       clearTimeout(fallback)
       pause.disabled=false
       if (!pending) return
-      if (scrollY || !pic.naturalWidth || document.hidden || location.hash) return finish()
+      if (!pic.naturalWidth || document.hidden) return finish()
       start(false)
     })
   }
